@@ -42,6 +42,8 @@ Folgende Features können für die Rohdaten, die reine Log-Datei aus der RELAX P
 
 In dem Use Case müssen zwei Szenarien unterschieden werden. Es wird eine Datei benötigt, um das ML-Modell zu trainieren. Da die Abschlussnote von 1,0 bis 5,0 vorhergesagt werden soll, muss diese Zielvariable im Trainingsdatensatz enthalten sein. Im zweiten Fall soll die Abschlussnote regelmäßig anhand von z.B. wöchentlich aktualisierten Log-Datei vorhergesagt werden. In diesem Test- und später Produktionsdatensatz darf die Abschlussnote nicht im Datensatz enthalten sein. Dies führt zu der Erkenntnis, dass für die simulierten Daten aus dem Daten Generator eine neue Spalte ‚Abschlussnote‘ zu generieren ist. 
 
+[unvollständig]
+
 # Ergebnisse des MLOps Systemablaufs
 Reproduzierbarkeit in neuen Verzeichnis
 Wiederholen von Experimenten --> Vergleich
