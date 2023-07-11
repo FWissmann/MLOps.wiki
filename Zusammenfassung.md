@@ -1,1 +1,3 @@
-Test
+MLOps verstanden
+Viele Systeme eingerarbeitet
+Ziel erreicht
