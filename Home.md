@@ -1,3 +1,4 @@
+# Inhaltsverzeichnis
 - [Einleitung MLOps](Einleitung-MLOps)
 - [MLOps Systemarchitektur](MLOps-Systemarchitektur)
    - [Wichtige Architekturmuster](MLOps-Systemarchitektur#Wichtige-Architekturmuster)
