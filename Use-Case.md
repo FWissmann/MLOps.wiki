@@ -9,7 +9,7 @@ Die simulierten Daten werden über ein Python-File generiert und als Output eine
 Anschließend folgt das Model Engineering. Die ML-Modelle werden nicht manuell generiert, sondern automatisch mithilfe des Moduls "LudwigAI" erstellt. LudwigAI testet verschiedene Algorithmen und gibt das am besten passende ML-Modell basierend auf den Inputdaten aus. Im Sinne des Experiment Trackings wird das Modell in der Model Registry gespeichert, wofür das Modul "mlflow" verwendet wird.
 Sobald ein geeignetes Data- und ML-Engineering gefunden wurde, wird das Modell in die Produktion gegeben. Im Projekt bedeutet das nicht, dass das Modell einem externen PC zur Verfügung gestellt werden muss, da sich alle Systemkomponenten auf einer virtuellen Maschine befinden. Der Benutzer kann über eine REST-Schnittstelle auf das bereitgestellte Modell zugreifen und erhält als Output die vorhergesagte Abschlussnote in dem angefragten Modul. Das Serving stellt ebenfalls das Modul LudwigAI zur Verfügung. 
 Das Monitoring des Modells erfolgt über das Modul "whylogs", wobei "evidently" als Alternative verwendet werden kann. Die Überprüfung der Werte erfolgt manuell und nicht über fest definierte Schwellenwerte. Wenn eine Anpassung erforderlich ist, muss entweder ein neues Modell ausgewählt oder ein neues Modell trainiert werden.
-Die Handhabung des Versioning von Code, Modellen und Daten ist im Punkt 4.2.3 aufgeschlüsselt. 
+Die Handhabung des Versionings von Code, Modellen und Daten ist im Abschnitt [Konventionen](Use-Case#System-Design-und-Implementierung#Konventionen) aufgeschlüsselt. 
 
 ## Implementierung mit docker
 Abbildung Präsentation ohne Repos
