@@ -1,14 +1,14 @@
-der Abschnitt beschreibt die konkrete Umsetzung eines MLOps Systems für den Projekt Use Case. Zuerst werden theoretische Überlegungen anhand des 
+Der Abschnitt beschreibt die konkrete Umsetzung eines MLOps Systems für den Projekt Use Case. Zuerst werden theoretische Überlegungen anhand des 
 ML Canvas dargestellt. Der praktische Projektteil wird unter System Design und Implementierung skizziert. Die Beschreibung der Daten und der Features verdeutlicht der Abschnitt zum Feature Engineering, während die Ergebnisse des MLOps Systemaufbaus zuletzt dargestellt werden. 
 
 # ML Canvas
 noch offen
 
 # System Design und Implementierung
-
+In Anlehnung an das Best Practice Systemdesign ist zunächst der Systemaufbau des Projekt Use Cases darzustellen. 
 
 ## Projektdesign
-In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestellt. 
+In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestellt, anhand dessen die zuvor theoretisch definierten Grundlagen zu den Architekturmustern und Praktiken in der Umsetzung aufgezeigt werden. Die Implementierung über Docker Container, die Definition von Pipelinekonventionen und Verzeichniskonventionen werden als wesentlichen Implementierungswerkzeuge gesondert dargestellt. 
 
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/cc5f8dec-1ff8-47d7-854e-7a1c1b9586da)
 
