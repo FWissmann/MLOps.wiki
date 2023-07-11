@@ -1,6 +1,12 @@
+der Abschnitt beschreibt die konkrete Umsetzung eines MLOps Systems für den Projekt Use Case. Zuerst werden theoretische Überlegungen anhand des 
+ML Canvas dargestellt. Der praktische Projektteil wird unter System Design und Implementierung skizziert. Die Beschreibung der Daten und der Features verdeutlicht der Abschnitt zum Feature Engineering, während die Ergebnisse des MLOps Systemaufbaus zuletzt dargestellt werden. 
+
 # ML Canvas
 noch offen
+
 # System Design und Implementierung
+
+
 ## Projektdesign
 In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestellt. 
 
@@ -16,17 +22,22 @@ Die Handhabung des Versionings von Code, Modellen und Daten ist im Abschnitt [Ko
 ## Implementierung mit docker
 Abbildung Präsentation ohne Repos
 Beschreibung
+
 ## Konventionen
+
 ### Pipeline
 Namenskonventionen
 Schaubild Präsentation
+
 ### Verzeichnisse
 keine Speicherung sensitive Daten in Github
 Ordnerstruktur
 Abbildung + UML Klassendiagramm
+
 # Feature Engineering
 Beschreibung Daten 
 Screenshots der Tabellen
+
 # Ergebnisse des MLOps Systemablaufs
 Reproduzierbarkeit in neuen Verzeichnis
 Wiederholen von Experimenten --> Vergleich
