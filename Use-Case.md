@@ -5,10 +5,10 @@ ML Canvas dargestellt. Der praktische Projektteil wird unter System Design und I
 noch offen
 
 # System Design und Implementierung
-In Anlehnung an das Best Practice Systemdesign ist zunächst der Systemaufbau des Projekt Use Cases darzustellen. 
+In Anlehnung an das Best Practice Systemdesign ist zunächst der Systemaufbau des Projekt Use Cases darzustellen. Die Implementierung über Docker Container, die Definition von Pipelinekonventionen und Verzeichniskonventionen, werden als wesentlichen Implementierungswerkzeuge gesondert beschrieben. 
 
 ## Projektdesign
-In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestellt, anhand dessen die zuvor theoretisch definierten Grundlagen zu den Architekturmustern und Praktiken in der Umsetzung aufgezeigt werden. Die Implementierung über Docker Container, die Definition von Pipelinekonventionen und Verzeichniskonventionen werden als wesentlichen Implementierungswerkzeuge gesondert dargestellt. 
+In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestellt, anhand dessen die zuvor theoretisch definierten Grundlagen zu den Architekturmustern und Praktiken in der Umsetzung aufgezeigt werden. 
 
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/cc5f8dec-1ff8-47d7-854e-7a1c1b9586da)
 
