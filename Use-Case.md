@@ -40,7 +40,9 @@ Einen Ausschnitt aus den Beispieldaten ist in der Abbildung zu sehen, anhand des
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/fb9f0847-af86-4c34-a987-8b64597303ff)
 
 Zusammenfassend können folgende Features der Rohdaten aufgelistet werden:
+![image](https://github.com/FWissmann/MLOps/assets/105710205/61598337-3fc9-4170-8c38-ffc34fbcdd46)
 
+Im Allgemeinen muss zwischen zwei Szenarien unterschieden werden. Es wird eine Datei benötigt, um das ML-Modell zu trainieren. Da die Abschlussnote von 1,0 bis 5,0 vorhergesagt werden soll, muss diese Zielvariable im Trainingsdatensatz enthalten sein. Im zweiten Fall soll die Abschlussnote regelmäßig anhand von z.B. wöchentlich aktualisierten Log-Datei vorhergesagt werden. In diesem Test- und später Produktionsdatensatz darf die Abschlussnote nicht im Datensatz enthalten sein. Dies führt zu der Erkenntnis, dass für die simulierten Daten eine neue Spalte ‚Abschlussnote‘ generiert werden muss. 
 
 # Ergebnisse des MLOps Systemablaufs
 Reproduzierbarkeit in neuen Verzeichnis
