@@ -35,8 +35,12 @@ Ordnerstruktur
 Abbildung + UML Klassendiagramm
 
 # Feature Engineering
-Beschreibung Daten 
-Screenshots der Tabellen
+Für diesen Abschnitt werden die Aspekte Datenbeschreibung und Herkunft der Rohdaten beschrieben. Des Weiteren wird auf das Feature Engineering und die Data Analysis eingegangen.
+Einen Ausschnitt aus den Beispieldaten ist in der Abbildung zu sehen, anhand dessen die Entwicklung des Daten Generators erfolgt ist.
+![image](https://github.com/FWissmann/MLOps/assets/105710205/fb9f0847-af86-4c34-a987-8b64597303ff)
+
+Zusammenfassend können folgende Features der Rohdaten aufgelistet werden:
+
 
 # Ergebnisse des MLOps Systemablaufs
 Reproduzierbarkeit in neuen Verzeichnis
