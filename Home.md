@@ -8,6 +8,7 @@
    - [Weiterführende Praktiken](Wichtige-Praktiken#Weiterführende-Praktiken)
 - [Use Case](Use-Case)
    - [ML Canvas](Use-Case#ML-Canvas)
+   - [Projektdesign](Use-Case#ML-Canvas#Projektdesign)
    - [System Design und Implementierung](Use-Case#System-Design-und-Implementierung)
    - [Feature-Engineering](Use-Case#Feature-Engineering)
    - [Ergebnisse des MLOps Systemablaufs](Use-Case#Ergebnisse-des-MLOps-Systemablaufs)
