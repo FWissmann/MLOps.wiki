@@ -1,6 +1,6 @@
 # Welcome to the MLOps wiki!
 ## Inhaltsverzeichnis
-- [Einleitung MLOps](MLOps)
+- [Einleitung MLOps](Einleitung-MLOps)
 - MLOps Systemarchitektur
 - Wichtige Praktiken
 - Use Case
