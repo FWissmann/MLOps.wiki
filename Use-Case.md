@@ -4,7 +4,7 @@ noch offen
 ## Projektdesign
 In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestellt. 
 
-![image](https://github.com/FWissmann/MLOps/assets/105710205/6cb140cc-ce1c-4049-b101-7f57b3101687)
+![image](https://github.com/FWissmann/MLOps/assets/105710205/cc5f8dec-1ff8-47d7-854e-7a1c1b9586da)
 
 Es umfasst ähnliche Komponenten wie das Best Practice Systemdesign nach dem Pipes and Filters Architekturmuster und ist in einem Experimentier- und Produktionsteil unterteilt. Es fällt auf, dass am Anfang kein Feature Store steht, sondern ein Data Generator. Die Hauptaufgabe des Data Generators besteht darin, simulierte Daten anhand der Echtdaten zu erstellen. Das Ziel dabei ist es, ähnliche, aber nicht identische Daten zu reproduzieren. Dabei wird beispielsweise der gleiche Datentyp und das gleiche Format verwendet. Mithilfe des Data Generators kann verdeutlicht werden, welche Daten zur Verfügung stehen und wie sie angewendet werden können. Auf diese Weise kann das Feature Engineering begonnen werden, ohne die Echtdaten zu "verbrauchen".
 Die simulierten Daten werden über ein Python-File generiert und als Output eine CSV-Datei erzeugt. Diese CSV-Datei wird im Anschluss von der zweiten Komponente, der Datenanalyse, aus einem Repository eingelesen, um die Qualität der Daten in einem Data Unit Test zu überprüfen. Hierbei wird das Modul "Great Expectations" verwendet. Wenn die Analyse erfolgreich ist, wird das Ergebnis als Parquet-Datei im Local Repository gespeichert. Diese Schritte werde als Data Engineering umfasst.
