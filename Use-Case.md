@@ -41,9 +41,23 @@ Folgende Features können für die Rohdaten, die reine Log-Datei aus der RELAX P
 
 In dem Use Case muss zwischen zwei Szenarien unterschieden werden. Es wird eine Datei benötigt, um das ML-Modell zu trainieren. Da die Abschlussnote von 1,0 bis 5,0 vorhergesagt werden soll, muss diese Zielvariable im Trainingsdatensatz enthalten sein. Im zweiten Fall soll die Abschlussnote regelmäßig anhand von z.B. wöchentlich aktualisierten Log-Datei vorhergesagt werden. In diesem Test- und später Produktionsdatensatz darf die Abschlussnote nicht im Datensatz enthalten sein. Dies führt zu der Erkenntnis, dass für die simulierten Daten aus dem Daten Generator eine neue Spalte ‚Abschlussnote‘ zu generieren ist. 
 
-[unvollständig]
+Für die Prediction anhand der Echtdaten stehen zwei CSV-Inputfiles zur Verfügung, eine Datei enthält die Log-Daten und eine Datei die Abschlussnote gruppiert nach dem Studierenden (Variable 'Vollständiger Name'). Die rohen Log-Daten listen alle Log-Einträge auf, weshalb ein Studierender in mehreren Zeilen vorkommen kann. Im Notenfile kommt jeder Studierende nur einmal vor. In einer Feature Engineering Komponente war es deshalb notwendig, die Log-Daten ebenfalls nach Studierende zu gruppieren und die Anzahl an Log-Einträge je Studierender aufzusummieren. Weiters sind Überlegungen getroffen worden, welche Eigenschaften für uns ein guter Studierender ausmacht. Auf Basis der Annahme, dass gute Studierende häufig Dateien bearbeiten, über die App und über den Browser, sowie über unterschiedliche Endgeräte (verschiedene IP-Adressen) auf die RELAX-Plattform zugreifen, wird nicht nur die Anzahl an Log-Einträge pro Studierender gezählt, sondern das Vorkommen des Elements 'Datei' in der Spalte 'Komponente', 'ws' und 'web' in der Variablen 'Herkunft', sowie die Anzahl an verschiedenen IP-Adressen.
+Die erste Abbildung zeigt einen Abschnitt einer unbearbeiteten Log-Datei. Die nachfolgende Abbildung zeigt das Notenfile, während die dritte Abbildung das neu generierte Dataframe aufzeigt, welches der AutoML-Komponente übergeben wird.
 
-# Ergebnisse des MLOps Systemablaufs
+![image](https://github.com/FWissmann/MLOps/assets/105710205/d16a9b25-7018-4e0c-9685-c8b8a6bf4bfb)
+Ausschnitt aus der Log-Datei (Echtdaten)
+![image](https://github.com/FWissmann/MLOps/assets/105710205/6e1d4831-a2cb-4cfb-b47a-ed7574587296)
+Ausschnitt aus dem Notenfile (Echtdaten)
+
+![image](https://github.com/FWissmann/MLOps/assets/105710205/fcd9f4f8-4fc5-4631-8e54-a546ccffef0d)
+![image](https://github.com/FWissmann/MLOps/assets/105710205/9015d44e-a525-48f4-958e-f65b2e1357b6)
+Ausschnitt aus dem Dataframe nach dem Feature Engineering
+
+Nach näherer Betrachtung des Notenfiles fällt auf, dass für rund 1/3 der Studierende keine Abschlussnote zugeordnet ist.
+Es wird angenommen, dass diese Studierende das Modul in diesem Semester nicht abgeschlossen haben, weshalb fehlende Werte mit 
+der Note 5.0 aufgefüllt werden.
+
+# Ergebnisse des MLOps Systemablaufs, 
 Reproduzierbarkeit in neuen Verzeichnis
 Wiederholen von Experimenten --> Vergleich
 Monitoring --> WhyLabs
