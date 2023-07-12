@@ -23,6 +23,7 @@ Zwei weitere Praktiken, das Serving und der Data Unit Test, werden im nächsten 
 
 ## Serving
 Der Enduser möchte als Service eine Prediction erhalten. Die Prediction kann z.B. als ‚Batch Prediction‘ anhand von historischen Daten erfolgen, oder als ‚Real-time prediction‘ anhand von neu verfügbaren Input Daten. Um den Prediction Service zur Verfügung zu stellen stehen u.a. die Deployment Ansätze Forecast, Web-Service und Online Learning zur Verfügung. Für eine Real-time-Prediction finden Web-Services sehr häufig Anwendung. Nach der Trainingsphase wird ein ML-Modell in die Produktionsumgebung gegeben, das Feature Engineering auf die Daten angewendet, und z.B. eine REST API zur Verfügung gestellt, um über GET/predict die Vorhersage auf Abruf abgreifen zu können. In der Abbildung ist der Systemaufbau visualisiert dargestellt.
+
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/5d49f961-bd98-4e58-a1e0-e04d86466fbe)
 
 _Serving 'Web Service'_
