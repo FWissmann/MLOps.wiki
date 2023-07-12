@@ -6,6 +6,8 @@ o.V. (o.J.): Website der Hochschule Reutlingen , http://www.reutlingen-universit
 
 Miers, D.; Hutton, G. (2003): The Strategic Challenges of Electronic Commerce, http://www.enix.co.uk/electron.htm (Abruf: 20.10.2006).
 
+
+
 - https://ml-ops.org/content/three-levels-of-ml-software (Zugriff: 09.07.2023)
 - Runeson, P.: IEEE Software. A Survey of Unit Testing Practices, 2006.
 - https://ml-ops.org/content/mlops-principles (Zugriff: 09.07.2023)
