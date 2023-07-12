@@ -23,10 +23,17 @@ Das Monitoring des Modells erfolgt über das Modul "whylogs", wobei "evidently" 
 Die Handhabung des Versionings von Code, Modellen und Daten ist im Abschnitt [Konventionen](Use-Case#System-Design-und-Implementierung#Konventionen) aufgeschlüsselt. 
 
 ## Implementierung mit docker
-Abbildung Präsentation ohne Repos
-Beschreibung
+- Aufbau eines gekapselten Systems – darstellen welche tools einen eigenen docker container haben 
+
+- Jeder Container bei uns ein ‚Filter‘ ?  
 
 ## Konventionen
+
+- Pipeline, Versioning, sensitive Daten… 
+
+- Versioning von Code, Model, Daten  
+
+- Verweis auf GitHub Verzeichnis  
 
 ### Pipeline
 Namenskonventionen
@@ -78,3 +85,5 @@ Wiederholen von Experimenten --> Vergleich
 Monitoring --> WhyLabs
 Übertragung von Experimenten in Produktion
 Vorbereitung für wöchentliche Datenupdates erfolgreich
+
+Ergebnisse: was kann man erreichen - nicht drauf anlegen was ist das Beste - ja, Architektur fkt. In dem Sinne Datenupdates, Pipeline kann man neu starten - wenn keine neue daten hat man Simulation - Monitoring kann man Abweichungen zeigen 1x sim data Ergebnis, i1x vergleich real data - abw. Durch whylogs erkannt, deshalb neu trainiert > im Bezug MLOps Mechanik - neues Modell einbetten 
