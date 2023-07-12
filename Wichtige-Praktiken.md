@@ -1,7 +1,7 @@
 Für das Engineering von MLOps Systemarchitekturen finden einige Praktiken Anwendung, die nachfolgend definiert werden. 
 
 # Essenzielle Praktiken
-Die Praktiken ‚Versionierung von Code, Model, Daten‘, das ‚Experiment Tracking‘, und ‚Monitoring‘ sind essenziell und ergeben sich durch den Aufbau von MLOps Systemarchitekturen. Da diese Praktiken wesentlich sind im Vergleich zu Software-Systemarchitekturen ohne ML-Komponente werden sie nachfolgend näher erläutert. 
+Die Praktiken ‚Versionierung von Code, Model, Daten‘, das ‚Experiment Tracking‘, und ‚Monitoring‘ sind essenziell und ergeben sich durch den Aufbau von MLOps Systemen. Da diese Praktiken wesentlich sind im Vergleich zu Software-Systemarchitekturen ohne ML-Komponente werden sie nachfolgend näher erläutert. 
 
 ## Versionierung Code, Model, Daten
 Eine Herausforderung von Softwaresystemen mit ML-Komponente liegt in der engen Verknüpfung von Daten, Model und Code nach dem Prinzip ‚Changing Anything Changes Everything‘. Die Abbildung stellt den Zusammenhang nochmal grafisch dar.
