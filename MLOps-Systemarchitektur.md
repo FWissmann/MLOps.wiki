@@ -21,6 +21,8 @@ _Architekturmuster Repository_
 Nachfolgend wird anhand der Abbildung auf das Best Practice Design einer MLOps Anwendung eingegangen, bevor später im Abschnitt [Projektdesign](Use-Case#Projektdesign) erläutert wird, wie das Best Practice Modell für das Projekt Anwendung gefunden hat.
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/a50ea887-c925-4a8a-9e7c-7757690313f6)
 
+_Best Practice MLOps Systemdesign_
+
 Die Best-Practice MLOps Systemarchitektur besteht im Wesentlichen aus zwei Teilen: dem Experimentierteil und dem Produktionsteil. Alle Elemente sind entsprechend des Pipes and Filters Architekturmusters über Datenflüsse miteinander verbunden, während die Daten aus Repositories bezogen werden.  
 
 Der Prozess beginnt mit dem Feature-Store, der die Rohdaten, also die unverarbeiteten Inputdaten, in einem Repository speichert. Anschließend folgt die Data Analysis zur Gewährleistung der Datenqualität. 
