@@ -1,4 +1,4 @@
-[noch einheitlich schreiben!]
+[noch einheitlich schreiben und Dopplungen rausnehmen]
 
 - https://ml-ops.org/content/three-levels-of-ml-software (Zugriff: 09.07.2023)
 - Runeson, P.: IEEE Software. A Survey of Unit Testing Practices, 2006.
