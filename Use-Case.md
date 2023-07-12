@@ -34,7 +34,7 @@ Ordnerstruktur
 Abbildung + UML Klassendiagramm
 
 # Feature Engineering
-Für diesen Abschnitt werden die Aspekte Datenbeschreibung und Herkunft der Rohdaten beschrieben. Des Weiteren wird auf das Feature Engineering eingegangen.
+Für diesen Abschnitt werden die Aspekte Datenbeschreibung und Herkunft der Rohdaten aufgezeigt. Des Weiteren wird auf das Feature Engineering eingegangen.
 
 Folgende Features können für die Rohdaten, die reine Log-Datei aus der RELAX Plattform (moodle), aufgelistet werden:
 
