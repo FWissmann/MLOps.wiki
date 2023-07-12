@@ -8,6 +8,8 @@ Eine Herausforderung von Softwaresystemen mit ML-Komponente liegt in der engen V
 
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/8d381fd1-34a0-4dfc-80c4-fdfe621d4d9c)
 
+_Zusammenhang Code, Model, Daten_
+
 Aufgrund der Eigendynamik von ML-Systemen können Änderungen in der Datenqualität eintreten, was zur Alterung des ML-Modells führen kann. Folglich können Änderungen im ML-Modell, Code, oder in der Data Preparation notwendig sein. Um den Überblick zu behalten ist die Versionierung von Code, Model und Daten unabdingbar. Weiters ist der Datenschutz im Umgang mit Daten ein wichtiger Aspekt. Je nach Use Case kann es notwendig sein, sensitive Daten besonders zu schützen und die Versionierung von Code, Model und Daten in unterschiedlichen Repositories durchzuführen.   
 
 ## Experiment Tracking
@@ -22,6 +24,8 @@ Zwei weitere Praktiken, das Serving und der Data Unit Test, werden im nächsten 
 ## Serving
 Der Enduser möchte als Service eine Prediction erhalten. Die Prediction kann z.B. als ‚Batch Prediction‘ anhand von historischen Daten erfolgen, oder als ‚Real-time prediction‘ anhand von neu verfügbaren Input Daten. Um den Prediction Service zur Verfügung zu stellen stehen u.a. die Deployment Ansätze Forecast, Web-Service und Online Learning zur Verfügung. Für eine Real-time-Prediction finden Web-Services sehr häufig Anwendung. Nach der Trainingsphase wird ein ML-Modell in die Produktionsumgebung gegeben, das Feature Engineering auf die Daten angewendet, und z.B. eine REST API zur Verfügung gestellt, um über GET/predict die Vorhersage auf Abruf abgreifen zu können. In der Abbildung ist der Systemaufbau visualisiert dargestellt.
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/5d49f961-bd98-4e58-a1e0-e04d86466fbe)
+
+_Serving 'Web Service'_
 
 Da das ML-Modell je nach Use Case nicht der Hauptbestandteil der Softwarekomponente sein muss, eignet sich das Serving z.B. als Web Service, besonders gut für das Deployment von ML-Modellen. Eine Integration in das übergeordnete Softwaresystem wird durch das Serving über eine API unkompliziert ermöglicht und erlaubt eine simple Durchführung von Änderungen im ML-Modell, ohne weitere Softwarekomponenten stark zu beeinflussen.
 Abschließend ist festzuhalten, dass das Deployment über eine Installationsdatei für ML-Systeme im Vergleich zur traditioneller Software nicht zu empfehlen und keine gängige Praxis ist. 
