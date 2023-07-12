@@ -8,10 +8,14 @@ Pipes and Filters findet als Architekturmuster in Systemen zur Verarbeitung und 
 
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/07b98fe7-24ad-4179-ac7d-d73f04bb0e36)
 
+_Pipes and Filters Architekturmuster_
+
 ## Repository
 In Zusammenarbeit mit dem Architekturmuster Pipes and Filters können Repositories die Entkopplung von Verarbeitungsschritten weiter verstärken. Das Architekturmuster setzt an der Idee an, Verarbeitungsschritte nicht über eine Kontrollflusssteuerung, sondern über gemeinsam genutzte Daten zu koppeln.  Die Integration von Repositories zur losen Kopplung verdeutlicht abschließend die nachstehende Abbildung.
 
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/b423bc78-80aa-47de-af5c-d52ad78eca0b)
+
+_Architekturmuster Repository_
 
 # Aufbau und Funktion
 Nachfolgend wird anhand der Abbildung auf das Best Practice Design einer MLOps Anwendung eingegangen, bevor später im Abschnitt [Projektdesign](Use-Case#Projektdesign) erläutert wird, wie das Best Practice Modell für das Projekt Anwendung gefunden hat.
