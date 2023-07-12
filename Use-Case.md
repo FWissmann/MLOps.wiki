@@ -34,7 +34,7 @@ Ordnerstruktur
 Abbildung + UML Klassendiagramm
 
 # Feature Engineering
-Für diesen Abschnitt werden die Aspekte Datenbeschreibung und Herkunft der Rohdaten beschrieben. Des Weiteren wird auf das Feature Engineering und die Data Analysis eingegangen.
+Für diesen Abschnitt werden die Aspekte Datenbeschreibung und Herkunft der Rohdaten beschrieben. Des Weiteren wird auf das Feature Engineering eingegangen.
 
 Folgende Features können für die Rohdaten, die reine Log-Datei aus der RELAX Plattform (moodle), aufgelistet werden:
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/83803212-162a-4016-8217-2d7811c9606a)
@@ -45,13 +45,20 @@ Für die Prediction anhand der Echtdaten stehen zwei CSV-Inputfiles zur Verfügu
 Die erste Abbildung zeigt einen Abschnitt einer unbearbeiteten Log-Datei. Die nachfolgende Abbildung zeigt das Notenfile, während die dritte Abbildung das neu generierte Dataframe aufzeigt, welches der AutoML-Komponente übergeben wird.
 
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/d16a9b25-7018-4e0c-9685-c8b8a6bf4bfb)
-Ausschnitt aus der Log-Datei (Echtdaten)
+
+_Ausschnitt aus der Log-Datei (Echtdaten)
+
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/6e1d4831-a2cb-4cfb-b47a-ed7574587296)
-Ausschnitt aus dem Notenfile (Echtdaten)
+
+_Ausschnitt aus dem Notenfile (Echtdaten)
 
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/fcd9f4f8-4fc5-4631-8e54-a546ccffef0d)
+
+_Ausschnitt aus dem Dataframe nach dem Feature Engineering Teil 1
+
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/9015d44e-a525-48f4-958e-f65b2e1357b6)
-Ausschnitt aus dem Dataframe nach dem Feature Engineering
+
+_Ausschnitt aus dem Dataframe nach dem Feature Engineering Teil 2
 
 Nach näherer Betrachtung des Notenfiles fällt auf, dass für rund 1/3 der Studierende keine Abschlussnote zugeordnet ist.
 Es wird angenommen, dass diese Studierende das Modul in diesem Semester nicht abgeschlossen haben, weshalb fehlende Werte mit 
