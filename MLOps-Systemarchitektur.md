@@ -14,7 +14,7 @@ In Zusammenarbeit mit dem Architekturmuster Pipes and Filters können Repositori
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/b423bc78-80aa-47de-af5c-d52ad78eca0b)
 
 # Aufbau und Funktion
-Nachfolgend wird anhand der Abbildung auf das Best Practice Design einer MLOps Anwendung eingegangen, bevor später im Abschnitt [Projektdesign](System-Design-und-Implementierung#Projektdesign) erläutert wird, wie das Best Practice Modell für das Projekt Anwendung gefunden hat.
+Nachfolgend wird anhand der Abbildung auf das Best Practice Design einer MLOps Anwendung eingegangen, bevor später im Abschnitt [Projektdesign](Use-Case#Projektdesign) erläutert wird, wie das Best Practice Modell für das Projekt Anwendung gefunden hat.
 ![image](https://github.com/FWissmann/MLOps/assets/105710205/a50ea887-c925-4a8a-9e7c-7757690313f6)
 
 Die Best-Practice MLOps Systemarchitektur besteht im Wesentlichen aus zwei Teilen: dem Experimentierteil und dem Produktionsteil. Alle Elemente sind entsprechend des Pipes and Filters Architekturmusters über Datenflüsse miteinander verbunden, während die Daten aus Repositories bezogen werden.  
