@@ -1,5 +1,1 @@
-MLOps verstanden
-Viele Systeme eingerarbeitet
-Ziel erreicht[^1]ff
-
-[^1]:Rsse
+Zusammenfassend ist festzuhalten, dass das MLOps Systeme anhand des Use Cases angewendet und verstanden werden konnte. Für die Implementierung kamen Tools wie Docker Container, die Architekturmuster Pipes and Filters und Repository, sowie weitere obligatorische Praktiken wie Versioning von Model, Code, Daten, Experiment Tracking, und Monitoring zum Einsatz. Das Monitoring für die Überwachung des ML-Modells in Produktion ist implementiert, der Experimenttierteil vom Produktionsteil ist entkoppelt, und alle Systemkomponenten sind mit sehr geringem Aufwand austauschbar und in Kürze für eine neue Umgebung implementierbar. Alles in allem ist das entwickelte MLOps-System als sehr stabiles und als leicht wartbares System zu bewerten. 
