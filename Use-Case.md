@@ -2,6 +2,10 @@ Der Abschnitt beschreibt die konkrete Umsetzung eines MLOps Systems für den Pro
 ML Canvas dargestellt. Der praktische Projektteil wird unter System Design und Implementierung skizziert. Die Beschreibung der Daten und der Features verdeutlicht der Abschnitt zum Feature Engineering, während die Ergebnisse des MLOps Systemaufbaus zuletzt dargestellt werden. 
 
 # ML Canvas
+Ein ML Canvas dient zur Strukturierung eines Machine Learning Projektes und hilft dabei, die Hauptanforderungen zur Realisierung des Projekts klar zu definieren. Mittelpunkt ist dabei die Value Proposition, welche beschreibt wie ein Value für Kunden generiert wird. Davon ausgehend werden dann die Anforderungen in Bezug auf Training, Vorhersage und Evaluierung an die ML Komponenten genauer spezifiziert.
+
+
+ 
 Für die Vorhersage verwenden wir ein Regressions-ML-Modell, das die Abschlussnote in dem Modul im Bereich von 1,0 bis 5,0 prognostiziert. Die Datenquelle für das Modell ist die Aktivitäts-Log-Datei der RELAX-Plattform. Für das Modelltraining nutzen wir einmalig echte Daten, bestehend aus der Log-Datei des letzten Semesters und einer separaten Datei mit den Noten der Studierenden. Zusätzlich erhalten wir wöchentlich Echtdaten über den Studienverlauf, anhand derer das Modell angewendet werden soll. 
 Um sicherzustellen, dass das ML-Modell weiterhin angemessene Ergebnisse liefert, implementieren wir ein Monitoring-System. Dadurch kann die Leistung des Modells überprüft und gegebenenfalls angepasst werden. Sollte das Modell Fehler zeigen, besteht die Möglichkeit, das Modell zu korrigieren oder ein ganz neues Modell in Produktion zu bringen.
 
