@@ -1,14 +1,19 @@
-Der Abschnitt beschreibt die konkrete Umsetzung eines MLOps Systems für den Projekt Use Case. Zuerst werden theoretische Überlegungen anhand des 
+Dieser Abschnitt beschreibt die konkrete Umsetzung eines MLOps Systems für den Projekt Use Case. Zuerst werden theoretische Überlegungen anhand des 
 ML Canvas dargestellt. Der praktische Projektteil wird unter System Design und Implementierung skizziert. Die Beschreibung der Daten und der Features verdeutlicht der Abschnitt zum Feature Engineering, während die Ergebnisse des MLOps Systemaufbaus zuletzt dargestellt werden. 
 
 # ML Canvas
 Ein ML Canvas dient zur Strukturierung eines Machine Learning Projektes und hilft dabei, die Hauptanforderungen zur Realisierung des Projekts klar zu definieren. Mittelpunkt ist dabei die Value Proposition, welche beschreibt wie ein Value für Kunden generiert wird. Davon ausgehend werden dann die Anforderungen in Bezug auf Training, Vorhersage und Evaluierung an die ML Komponenten genauer spezifiziert.
+
 ![MLCanvas](https://github.com/FWissmann/MLOps/assets/29774499/0baef36b-89eb-4c81-8025-396baa26c5ac)
+
+_ML Canvas_
+
+Die Value Proposition unseres Use Cases ist die Vorhersage im laufenden Semester, welche Studenten "gut" oder "schlecht" am Ende des Semesters abschneiden würden. Damit können aktuell voraussichtlich "schlechtere" Studenten bereits während des Semesters zusätzlich gefördert werden. Ultimativ kann sich damit der Notendurchschnitt und damit die Durchfallquote verbessert werden. Alternative Anwendungsmöglichkeiten sind z.B. die gezielte Einteilung von Gruppen. 
 Für die Vorhersage verwenden wir ein Regressions-ML-Modell, das die Abschlussnote in dem Modul im Bereich von 1,0 bis 5,0 prognostiziert. Die Datenquelle für das Modell ist die Aktivitäts-Log-Datei der RELAX-Plattform. Für das Modelltraining nutzen wir einmalig echte Daten, bestehend aus der Log-Datei des letzten Semesters und einer separaten Datei mit den Noten der Studierenden. Zusätzlich erhalten wir wöchentlich Echtdaten über den Studienverlauf, anhand derer das Modell angewendet werden soll. 
 Um sicherzustellen, dass das ML-Modell weiterhin angemessene Ergebnisse liefert, implementieren wir ein Monitoring-System. Dadurch kann die Leistung des Modells überprüft und gegebenenfalls angepasst werden. Sollte das Modell Fehler zeigen, besteht die Möglichkeit, das Modell zu korrigieren oder ein ganz neues Modell in Produktion zu bringen.
 
 # System Design und Implementierung
-In Anlehnung an das Best Practice Systemdesign ist zunächst der Systemaufbau des Projekt Use Cases darzustellen. Die Implementierung über Docker Container, die Definition von Pipelinekonventionen und Verzeichniskonventionen, werden als wesentlichen Implementierungswerkzeuge gesondert beschrieben. 
+In Anlehnung an das Best Practice Systemdesign ist zunächst der Systemaufbau des Projekt Use Cases darzustellen. Die Implementierung über Docker Container, die Definition von Pipelinekonventionen und Verzeichniskonventionen werden als wesentlichen Implementierungswerkzeuge gesondert beschrieben. 
 
 ## Projektdesign
 In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestellt, anhand dessen die zuvor theoretisch definierten Grundlagen zu den Architekturmustern und Praktiken in der Umsetzung aufgezeigt werden. 
@@ -17,33 +22,55 @@ In der nachfolgenden Abbildung ist das projektspezifische MLOps Design dargestel
 
 _MLOps Projektdesign_
 
-Das Projekt Systemdesign umfasst ähnliche Komponenten wie das Best Practice Design nach dem Pipes and Filters Architekturmuster und ist untergliedert in einen Experimentier- und Produktionsteil. Es fällt auf, dass am Anfang kein Feature Store steht, sondern ein Data Generator. Die Hauptaufgabe des Data Generators besteht darin, simulierte Daten anhand der Echtdaten zu erstellen. Das Ziel dabei ist es, Datentyp und Format ähnliche, aber nicht identische Daten zu reproduzieren. Mithilfe des Data Generators kann verdeutlicht werden, welche Daten zur Verfügung stehen und wie sie angewendet werden können. Auf diese Weise kann das Feature Engineering begonnen werden, ohne die Echtdaten zu "verbrauchen" und stärkt das Datenverständnis zu Beginn eines Projektes. Die simulierten Daten werden über ein Python-Script generiert, das als Output eine CSV-Datei erzeugt. Die CSV-Datei wird im Anschluss von der zweiten Komponente, der Datenanalyse, aus einem Repository eingelesen, um die Qualität der Daten in einem Data Unit Test zu überprüfen. Hierbei wird das Modul "Great Expectations" verwendet. Wenn die Analyse erfolgreich ist, wird das Ergebnis als Parquet-Datei im Local Repository gespeichert. Diese Schritte werde als Data Engineering umfasst.
-Anschließend folgt das Model Engineering. Die ML-Modelle werden nicht manuell generiert, sondern mit der AutoML-Komponente "LudwigAI" automatisch erstellt. LudwigAI testet verschiedene ML-Algorithmen und gibt das am best-passendste ML-Modell basierend auf den Inputdaten aus. Im Sinne des Experiment Trackings wird das Modell in der Model Registry gespeichert, wofür das Modul "mlflow" Verwendung findet.
+Das Projektdesign umfasst ähnliche Komponenten wie das Best Practice Design nach dem Pipes and Filters Architekturmuster und ist untergliedert in einen Experimentier- und Produktionsteil. Es fällt auf, dass am Anfang kein Feature Store steht, sondern ein Data Generator. Die Hauptaufgabe des Data Generators besteht darin, simulierte Daten anhand der Echtdaten zu erstellen. Das Ziel dabei ist es, Datentyp und Format ähnliche, aber nicht identische Daten zu reproduzieren. Mithilfe des Data Generators kann verdeutlicht werden, welche Daten zur Verfügung stehen und wie sie angewendet werden können. Auf diese Weise kann das Feature Engineering begonnen werden, ohne die Echtdaten zu "verbrauchen" und stärkt das Datenverständnis zu Beginn eines Projektes. Die simulierten Daten werden über ein Python-Script generiert, das als Output eine CSV-Datei erzeugt. Die CSV-Datei wird im Anschluss von der zweiten Komponente, der Datenanalyse, aus einem Repository eingelesen, um die Qualität der Daten in einem Data Unit Test zu überprüfen. Hierbei wird das Modul "Great Expectations" verwendet. Wenn die Analyse erfolgreich ist, wird das Ergebnis als Parquet-Datei im Local Repository gespeichert. Diese Schritte werde als Data Engineering umfasst.
+Anschließend folgt das Model Engineering. Die ML-Modelle werden nicht manuell generiert, sondern mit der AutoML-Komponente "LudwigAI" automatisch erstellt. LudwigAI testet verschiedene ML-Algorithmen und gibt das am besten passende ML-Modell basierend auf den Inputdaten aus. Im Sinne des Experiment Trackings wird das Modell in der Model Registry gespeichert, wofür das Modul "mlflow" Verwendung findet.
 Sobald ein geeignetes Data- und ML-Engineering gefunden ist, wird das ML-Modell in die Produktion gegeben. Im Projekt muss das ML-Modell keinem externen PC zur Verfügung gestellt werden, da sich alle Systemkomponenten auf einer virtuellen Maschine befinden. Der Benutzer kann über eine REST-Schnittstelle auf das bereitgestellte Modell zugreifen und erhält als Output die vorhergesagte Abschlussnote in dem angefragten Modul. Das Serving stellt ebenfalls das Modul LudwigAI zur Verfügung. 
 Das Monitoring des Modells erfolgt über das Modul "whylogs", wobei "evidently" als Alternative verwendet werden kann. Die Überprüfung der Werte erfolgt manuell und nicht über fest definierte Schwellenwerte. Wenn eine Anpassung erforderlich ist, muss entweder ein neues Modell ausgewählt, oder ein neues Modell trainiert werden.
 Die Handhabung des Versionings von Code, Modellen und Daten ist im Abschnitt [Konventionen](Use-Case#System-Design-und-Implementierung#Konventionen) aufgeschlüsselt. 
 
 ## Implementierung mit docker
-- Aufbau eines gekapselten Systems – darstellen welche tools einen eigenen docker container haben 
 
-- Jeder Container bei uns ein ‚Filter‘ ?  
+Für die konkrete Umsetzung des Systems wurde zum großen Teil auf die Technologie Containerizing zurückgegriffen. Container bieten eine Möglichkeit, verschiedene Komponenten auf einem gemeinsamen Host voneinander zu trennen, ohne dabei den Overhead klassischer Virtualisierungstechniken wie virtueller Maschinen zu generieren. 
+Es existieren verschiedene Anbieter für Containerizing, im konkreten Fall haben wir uns aufgrund der sehr breiten Unterstützung für docker entschieden. 
+Dabei arbeiten wir zum großen Teil mit selbst erstellten Images, welche wir über [.dockerfiles](https://github.com/FWissmann/MLOps/tree/master/dockerfiles) generieren. Dies hat den Vorteil, dass wir zum einen jederzeit in der Lage sind zusätzliche Module in das Image zu installieren und zum anderen den Aufruf eines Skriptes direkt über das dockerfile zu hinterlegen.
+
+![image](https://github.com/FWissmann/MLOps/assets/29774499/7cb1f9c3-38f7-46af-979e-588a9a34654f)
+
+
+_Übersicht Docker Container_
+
+Wie in der Abbildung "Übersicht Docker Container" zu sehen ist, existieren insgesamt acht Docker Container, wobei davon dauerhaft nur zwei aktiv sind. Dies ist zum einen der Model Registry Container, zum anderen der Serving Container. Auf diese beiden muss dauerhaft zugegriffen werden können. 
+Die anderen Container werden bei Bedarf gestartet, arbeiten ihre Aufgabe ab und beenden sich danach wieder.  
 
 ## Konventionen
+Um die Übersicht über das Projekt zu bewahren, wurden verschiedene Konventionen etabliert. Diese sollen im Folgenden beschrieben werden. 
+### Repository
+Als Repository wurde von uns ein gemeinsames Github-Repository verwendet, welches öffentlich zugänglich ist. Dies ist unter [Link](https://github.com/FWissmann/MLOps) erreichbar. 
+Da es sich bei unseren Trainingsdaten um personenbezogene Daten handelt, müssen diese mit besonderer Vorsicht behandelt werden. Für das Repositoy wurde daher der Grundsatz festgelegt, wonach keine sensitiven Daten öffentlich zugänglich sein dürfen. Um trotzdem eine Versionierung der Daten zu ermöglichen, wurde auf die Nutzung von DVC zurückgegriffen. 
 
-- Pipeline, Versioning, sensitive Daten… 
+![image](https://github.com/FWissmann/MLOps/assets/29774499/c8d50d73-79f7-4bf4-9f1a-aa696e47f88a)
 
-- Versioning von Code, Model, Daten  
+_UML Klassendiagram für DVC_
 
-- Verweis auf GitHub Verzeichnis  
+DVC ermöglicht die Nutzung eines Remotestorages, wo sensible Daten gespeichert werden und mit einem separaten Passwort geschützt werden können. Wie im Klassendiagramm zu sehen ist, verweist eine mit Git versionierte Datei auf den Remote Storage und ermöglicht so die Versionierung über die üblichen Git-Commits. 
+
+![image](https://github.com/FWissmann/MLOps/assets/29774499/556e9a37-d9cb-41e9-ad18-18521f59fa44)
+
+_Ordnerstruktur_
+
+In der Abbildung Ordnerstruktur ist zum einen unsere gewählte Ordnerstruktur sichtbar, die auf die Trennung von Daten, Konfig-Files, Source-Files, Modellen (MLFlow) und Dokumentation zielt. Zusätzlich ist auch sichtbar, dass die Ordner "data" und "MLFlow" nur über eine .gitkeep Datei in Git existieren, ihr tatsächlicher Inhalt liegt in der DVC-Repository. 
+Damit wird die durchgängige Versionierung von Code, Model und Daten ermöglicht.
 
 ### Pipeline
-Namenskonventionen
-Schaubild Präsentation
+Für die Erstellung von Pipelines wurde ebenfalls DVC verwendet, was eine direkte  Versionierung nach einem Pipeline-Run ermöglicht. Insgesamt existieren drei verschiedene Pipelines, welche zum Modelltraining mit simulierten Daten, zum Training mit Echtdaten und zur Nutzung der Echtdaten für Vorhersagen dienen.
+Dabei sind alle drei Pipelines möglichst identisch aufgebaut, um die bestmögliche Wiederverwendbarkeit der einzelnen Komponenten zu ermöglichen. 
 
-### Verzeichnisse
-keine Speicherung sensitive Daten in Github
-Ordnerstruktur
-Abbildung + UML Klassendiagramm
+![image](https://github.com/FWissmann/MLOps/assets/29774499/2c87e013-3aef-491b-a08a-abfac2d41a65)
+
+_Pipeline für Modeltraining mit Echtdaten
+
+Der prinzipielle Aufbau der Pipeline für das Modeltraining mit Echtdaten findet sich auch bei den anderen Pipelines wieder, es wird immer mit den Rohdaten gestartet, mit dem einzigen Unterschied bei den simulierten Daten dass hier zunächst der Datengenerator ausgeführt wird. In der Folge werden die Daten mit Great Expectations gecheckt, danach wird ein Feature Engineering durchgeführt bei dem die beiden Rohdaten-Dateien in einer Datei zusammengeführt werden und anschließend wird ein erneuter Daten-Check mit den aufbereiteten Daten durchgeführt. 
+Der letzte Schritt ist dann wieder unterschiedlich, beim Modelltraining wird die train-Stage aufgerufen, bei der Vorhersage die Rest-API welche das jeweils aktuelle Produktionsmodell bereit stellt. Anschließend wird das Ergebnis noch zu WhyLabs geloggt.
 
 # Feature Engineering
 Für diesen Abschnitt werden die Aspekte Datenbeschreibung und Herkunft der Rohdaten aufgezeigt. Des Weiteren wird auf das Feature Engineering eingegangen.
@@ -75,12 +102,13 @@ _Ausschnitt aus dem Dataframe nach dem Feature Engineering Teil 1_
 
 _Ausschnitt aus dem Dataframe nach dem Feature Engineering Teil 2_
 
-
 Nach näherer Betrachtung des Notenfiles fällt auf, dass für rund 1/3 der Studierende keine Abschlussnote zugeordnet ist.
 Es wird angenommen, dass diese Studierende das Modul in diesem Semester nicht abgeschlossen haben, weshalb fehlende Werte mit 
 der Note 5.0 aufgefüllt werden.
 
-# Ergebnisse des MLOps Systemablaufs, 
+# Ergebnisse des MLOps Systemablaufs
+
+, 
 Reproduzierbarkeit in neuen Verzeichnis
 Wiederholen von Experimenten --> Vergleich
 Monitoring --> WhyLabs
