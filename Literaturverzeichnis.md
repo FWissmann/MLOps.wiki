@@ -1,6 +1,7 @@
 - Algorithmia (2020): state of enterprise machine learning, https://info.algorithmia.com/hubfs/2019/Whitepapers/The-State-of-EnterpriseML-2020/Algorithmia_2020_State_of_Enterprise_ML.pdf, Not longer available.
 - Auth, G. (2022): Abb. 3-3: Hybride Architektur für ein Metadaten-Repository (Abbildung mit Änderung übernommen), https://www.researchgate.net/figure/Abb-3-3-Hybride-Architektur-fuer-ein-Metadaten-Repository-vgl-Do-Rahm-2000-S-8_fig1_267241003 (Abruf: 08.07.2023).
 - Dr. Visengeriyeva, L. (o.J.): MLOps Principles, https://ml-ops.org/content/mlops-principles (Abruf: 09.07.2023).
+- Dr. Visengeriyeva, L. (o.J.): Phase Zero, https://ml-ops.org/content/phase-zero (Abruf: 13.07.2023).
 - Dr. Visengeriyeva, L. (o.J.): Three Levels of ML Software, https://ml-ops.org/content/three-levels-of-ml-software (Abruf: 09.07.2023).
 - Dr. Visengeriyeva, L. (o.J.): Why you Might Want to use Machine Learning, https://ml-ops.org/content/motivation (Abruf: 08.07.2023).
 - Martens, C. (2001): Experiment Tracking: Bessere Dokumentationen von ML-Experimenten mit MLflow, https://lamarr-institute.org/de/experiment-tracking/ (Abruf: 13.07.2023).
