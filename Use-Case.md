@@ -72,6 +72,18 @@ _Pipeline für Modeltraining mit Echtdaten_
 Der prinzipielle Aufbau der Pipeline für das Modeltraining mit Echtdaten findet sich auch bei den anderen Pipelines wieder, es wird immer mit den Rohdaten gestartet, mit dem einzigen Unterschied bei den simulierten Daten dass hier zunächst der Datengenerator ausgeführt wird. In der Folge werden die Daten mit Great Expectations gecheckt, danach wird ein Feature Engineering durchgeführt bei dem die beiden Rohdaten-Dateien in einer Datei zusammengeführt werden und anschließend wird ein erneuter Daten-Check mit den aufbereiteten Daten durchgeführt. 
 Der letzte Schritt ist dann wieder unterschiedlich, beim Modelltraining wird die train-Stage aufgerufen, bei der Vorhersage die Rest-API welche das jeweils aktuelle Produktionsmodell bereit stellt. Anschließend wird das Ergebnis noch zu WhyLabs geloggt.
 
+Bei der Benennung der einzelnen Stages, der Zwischendateien und auch der Docker-Container wurde auf Einheitlichkeit geachtet, um immer nachvollziehen zu können, um welche Stage oder welche Datei es sich aktuell handelt. Die Feature Engineering Stage für das Training der Echtdaten heißt z.B. data_prep_real während die gleiche Stage für die Vorhersage der Echtdaten data_prep_test heißt. Generiert wird von der Train Stage dann eine Datei namens `02_dataprep_realdata.csv` während die Test Stage `02_dataprep_testdata.csv` erzeugt. Hier ist auch die `02` im Dateinamen sichtbar, welche deutlich macht dass wir uns aktuell in der 2. Phase der Pipeline befinden. 
+
+Das gleiche Verfahren wurde auch für die Steuerung der Inputs und Outputs der Container verwendet. Diese sind mit Default-Werten vorbelegt, welche aber über Umgebungsvariablen überschrieben werden können. Der Container `dataprep_gx_single` kann z.B. von allen Pipelines verwendet werden, da hier in allen Fällen eine CSV-Datei als Input und ein Parquet-File als Output existiert. Für das Training mit den simulierten Daten erfolgt dann z.B. der Aufruf des Docker Containers auf diese Art: 
+
+`--env DATAPREP_DATA_FILENAME=/app/data/02_dataprep/02_dataprep_simdata.csv --env DATAPREP_GX_DATA_FILENAME=03_dataprep_gx_simdata.parquet dataprep_gx_data:4`
+
+während für die Test Pipeline dieser Aufruf erfolgt:
+
+`--env DATAPREP_DATA_FILENAME=/app/data/02_dataprep/02_dataprep_testdata.csv --env DATAPREP_GX_DATA_FILENAME=03_dataprep_gx_testdata.parquet dataprep_gx_data:4`
+
+Der einzige Unterschied besteht in den anderen Dateinamen, der Rest kann wiederverwendet werden. 
+
 # Feature Engineering
 Für diesen Abschnitt werden die Aspekte Datenbeschreibung und Herkunft der Rohdaten aufgezeigt. Des Weiteren wird auf das Feature Engineering eingegangen.
 
@@ -107,12 +119,7 @@ Es wird angenommen, dass diese Studierende das Modul in diesem Semester nicht ab
 der Note 5.0 aufgefüllt werden.
 
 # Ergebnisse des MLOps Systemablaufs
-
-, 
-Reproduzierbarkeit in neuen Verzeichnis
-Wiederholen von Experimenten --> Vergleich
-Monitoring --> WhyLabs
-Übertragung von Experimenten in Produktion
-Vorbereitung für wöchentliche Datenupdates erfolgreich
-
-Ergebnisse: was kann man erreichen - nicht drauf anlegen was ist das Beste - ja, Architektur fkt. In dem Sinne Datenupdates, Pipeline kann man neu starten - wenn keine neue daten hat man Simulation - Monitoring kann man Abweichungen zeigen 1x sim data Ergebnis, i1x vergleich real data - abw. Durch whylogs erkannt, deshalb neu trainiert > im Bezug MLOps Mechanik - neues Modell einbetten 
+Durch die Kombination der beiden Architekturmuster "Pipes and Filters" und "Repository" als Grundlage sowie den Praktiken von MLOps ist es uns gelungen, ein System zu entwickeln mit dem es möglich ist, Experimente durchzuführen, diese als Modell zu tracken, in die Produktion zu überführen und dieses Produktionsmodell dann zu monitoren.  
+Dabei können Experimente beliebig oft wiederholt werden und durch den Einsatz einer Modell Registry miteinander verglichen werden. Auch werden die Daten und der Code, welche für das Experiment verwenden wurden, mithilfe eines Repository versioniert und können so jederzeit wieder zurückgeholt und verwendet werden. 
+Durch die Verwendung von DVC ist es auch möglich, wöchentliche Datenupdates ohne Probleme zu integrieren, da dafür dann lediglich einmal die Pipeline neu aufgerufen werden muss und dann automatisch die neuen Daten abgerufen und integriert werden. 
+Zusätzlich wurde mit der Verwendung von Whylabs die Voraussetzung für den Einsatz von automatischen Triggern bei Problemen mit der Qualität des Modells geschaffen. Dies ist im Rahmen dieses Projektes nicht passiert, kann aber über diese Plattform ohne Probleme geschehen. 
