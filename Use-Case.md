@@ -67,7 +67,7 @@ Dabei sind alle drei Pipelines möglichst identisch aufgebaut, um die bestmögli
 
 ![image](https://github.com/FWissmann/MLOps/assets/29774499/2c87e013-3aef-491b-a08a-abfac2d41a65)
 
-_Pipeline für Modeltraining mit Echtdaten
+_Pipeline für Modeltraining mit Echtdaten_
 
 Der prinzipielle Aufbau der Pipeline für das Modeltraining mit Echtdaten findet sich auch bei den anderen Pipelines wieder, es wird immer mit den Rohdaten gestartet, mit dem einzigen Unterschied bei den simulierten Daten dass hier zunächst der Datengenerator ausgeführt wird. In der Folge werden die Daten mit Great Expectations gecheckt, danach wird ein Feature Engineering durchgeführt bei dem die beiden Rohdaten-Dateien in einer Datei zusammengeführt werden und anschließend wird ein erneuter Daten-Check mit den aufbereiteten Daten durchgeführt. 
 Der letzte Schritt ist dann wieder unterschiedlich, beim Modelltraining wird die train-Stage aufgerufen, bei der Vorhersage die Rest-API welche das jeweils aktuelle Produktionsmodell bereit stellt. Anschließend wird das Ergebnis noch zu WhyLabs geloggt.
