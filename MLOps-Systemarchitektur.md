@@ -1,7 +1,7 @@
 Im nachfolgenden Abschnitt werden wichtige Architekturmuster in der MLOps Systemarchitektur aufgezeigt und anschließend anhand der Best Practice Systemarchitektur für MLOps Systeme verdeutlicht. 
 
 # Wichtige Architekturmuster
-Die Architekturmuster Pipes and Filters und Repository sind wesentlich für die MLOps Systemarchitektur, weshalb die Grundlagen zu den zwei Architekturmuster wiederholt werden. 
+Die Architekturmuster Pipes and Filters und Repository sind wesentlich für die MLOps Systemarchitektur, weshalb die Grundlagen zu diesen zwei Architekturmuster wiederholt werden. 
 
 ## Pipes and Filters
 Pipes and Filters findet als Architekturmuster in Systemen zur Verarbeitung und Umwandlung von Eingabedaten Anwendung. Es teilt die Systemaufgaben auf in Verarbeitungsstufen, sog. Filter, die durch Datenflüsse, sog. Pipes, verbunden sind. Die Serienschaltung von mehreren Filtern wird als Pipeline bezeichnet. Durch die sehr starke Entkopplung der Verarbeitungsstufen können Anpassungen wie ein Austausch oder eine Erweiterung von Komponenten mit geringem Aufwand realisiert werden. Einzelne Zustände werden explizit gespeichert und können bei einem fehlerbehafteten Zustand einfach wiederhergestellt werden.  Die Abbildung visualisiert den Aufbau einer Pipeline unter Benennung der Datenquelle (Input) und der Ausgabe (Datensenke).
