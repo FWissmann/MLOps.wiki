@@ -2,15 +2,15 @@ Dieser Abschnitt beschreibt die konkrete Umsetzung eines MLOps Systems für den 
 ML Canvas dargestellt. Der praktische Projektteil wird unter System Design und Implementierung skizziert. Die Beschreibung der Daten und der Features verdeutlicht der Abschnitt zum Feature Engineering, während die Ergebnisse des MLOps Systemaufbaus zuletzt dargestellt werden. 
 
 # ML Canvas
-Ein ML Canvas dient zur Strukturierung eines Machine Learning Projektes und hilft dabei, die Hauptanforderungen zur Realisierung des Projekts klar zu definieren. Mittelpunkt ist dabei die Value Proposition, welche beschreibt wie ein Value für Kunden generiert wird. Davon ausgehend werden dann die Anforderungen in Bezug auf Training, Vorhersage und Evaluierung an die ML Komponenten genauer spezifiziert.
+Ein ML Canvas dient zur Strukturierung eines Machine Learning Projektes und hilft dabei, die Hauptanforderungen zur Realisierung des Projekts klar zu definieren. Mittelpunkt ist dabei die Value Proposition, welche beschreibt wie ein Nutzen für Kunden generiert wird. Davon ausgehend werden dann die Anforderungen in Bezug auf Training, Vorhersage und Evaluierung an die ML Komponenten genauer spezifiziert.
 
 ![MLCanvas](https://github.com/FWissmann/MLOps/assets/29774499/0baef36b-89eb-4c81-8025-396baa26c5ac)
 
 _ML Canvas_
 
-Die Value Proposition unseres Use Cases ist die Vorhersage im laufenden Semester, welche Studenten "gut" oder "schlecht" am Ende des Semesters abschneiden würden. Damit können aktuell voraussichtlich "schlechtere" Studenten bereits während des Semesters zusätzlich gefördert werden. Ultimativ kann sich damit der Notendurchschnitt und damit die Durchfallquote verbessert werden. Alternative Anwendungsmöglichkeiten sind z.B. die gezielte Einteilung von Gruppen. 
+Die Value Proposition unseres Use Cases ist die Vorhersage im laufenden Semester, welcher Studierende "gut" oder "schlecht" am Ende des Semesters abschneiden wird. Damit können voraussichtlich "schlechtere" Studierende bereits während des Semesters zusätzlich gefördert werden. Ultimativ kann sich damit der Notendurchschnitt und damit die Durchfallquote verbessert werden. Alternative Anwendungsmöglichkeiten sind z.B. die gezielte Einteilung von Gruppen. 
 Für die Vorhersage verwenden wir ein Regressions-ML-Modell, das die Abschlussnote in dem Modul im Bereich von 1,0 bis 5,0 prognostiziert. Die Datenquelle für das Modell ist die Aktivitäts-Log-Datei der RELAX-Plattform. Für das Modelltraining nutzen wir einmalig echte Daten, bestehend aus der Log-Datei des letzten Semesters und einer separaten Datei mit den Noten der Studierenden. Zusätzlich erhalten wir wöchentlich Echtdaten über den Studienverlauf, anhand derer das Modell angewendet werden soll. 
-Um sicherzustellen, dass das ML-Modell weiterhin angemessene Ergebnisse liefert, implementieren wir ein Monitoring-System. Dadurch kann die Leistung des Modells überprüft und gegebenenfalls angepasst werden. Sollte das Modell Fehler zeigen, besteht die Möglichkeit, das Modell zu korrigieren oder ein ganz neues Modell in Produktion zu bringen.
+Um sicherzustellen, dass das ML-Modell weiterhin angemessene Ergebnisse liefert, implementieren wir ein Monitoring-System. Dadurch kann die Leistung des Modells überprüft und gegebenenfalls angepasst werden. Sollte das Modell Fehler zeigen, besteht die Möglichkeit, das Modell zu korrigieren oder ein ganz neues Modell in Produktion zu bringen. 
 
 # System Design und Implementierung
 In Anlehnung an das Best Practice Systemdesign ist zunächst der Systemaufbau des Projekt Use Cases darzustellen. Die Implementierung über Docker Container, die Definition von Pipelinekonventionen und Verzeichniskonventionen werden als wesentlichen Implementierungswerkzeuge gesondert beschrieben. 
@@ -39,8 +39,8 @@ Dabei arbeiten wir zum großen Teil mit selbst erstellten Images, welche wir üb
 
 _Übersicht Docker Container_
 
-Wie in der Abbildung "Übersicht Docker Container" zu sehen ist, existieren insgesamt acht Docker Container, wobei davon dauerhaft nur zwei aktiv sind. Dies ist zum einen der Model Registry Container, zum anderen der Serving Container. Auf diese beiden muss dauerhaft zugegriffen werden können. 
-Die anderen Container werden bei Bedarf gestartet, arbeiten ihre Aufgabe ab und beenden sich danach wieder.  
+Wie in der Abbildung "Übersicht Docker Container" zu sehen ist, existieren insgesamt acht Docker Container, wobei davon dauerhaft nur Zwei aktiv sind. Dies ist zum einen der Model Registry Container, zum anderen der Serving Container. Auf diese Beiden muss dauerhaft zugegriffen werden können. 
+Die anderen Container werden bei Bedarf gestartet, arbeiten ihre Aufgabe ab, und beenden sich danach wieder.  
 
 ## Konventionen
 Um die Übersicht über das Projekt zu bewahren, wurden verschiedene Konventionen etabliert. Diese sollen im Folgenden beschrieben werden. 
@@ -62,17 +62,17 @@ In der Abbildung Ordnerstruktur ist zum einen unsere gewählte Ordnerstruktur si
 Damit wird die durchgängige Versionierung von Code, Model und Daten ermöglicht.
 
 ### Pipeline
-Für die Erstellung von Pipelines wurde ebenfalls DVC verwendet, was eine direkte  Versionierung nach einem Pipeline-Run ermöglicht. Insgesamt existieren drei verschiedene Pipelines, welche zum Modelltraining mit simulierten Daten, zum Training mit Echtdaten und zur Nutzung der Echtdaten für Vorhersagen dienen.
+Für die Erstellung von Pipelines wurde ebenfalls DVC verwendet, was eine direkte Versionierung nach einem Pipeline-Run ermöglicht. Insgesamt existieren drei verschiedene Pipelines, welche zum Modelltraining mit simulierten Daten, zum Training mit Echtdaten, und zur Nutzung der Echtdaten für Vorhersagen dienen.
 Dabei sind alle drei Pipelines möglichst identisch aufgebaut, um die bestmögliche Wiederverwendbarkeit der einzelnen Komponenten zu ermöglichen. 
 
 ![image](https://github.com/FWissmann/MLOps/assets/29774499/2c87e013-3aef-491b-a08a-abfac2d41a65)
 
 _Pipeline für Modeltraining mit Echtdaten_
 
-Der prinzipielle Aufbau der Pipeline für das Modeltraining mit Echtdaten findet sich auch bei den anderen Pipelines wieder, es wird immer mit den Rohdaten gestartet, mit dem einzigen Unterschied bei den simulierten Daten dass hier zunächst der Datengenerator ausgeführt wird. In der Folge werden die Daten mit Great Expectations gecheckt, danach wird ein Feature Engineering durchgeführt bei dem die beiden Rohdaten-Dateien in einer Datei zusammengeführt werden und anschließend wird ein erneuter Daten-Check mit den aufbereiteten Daten durchgeführt. 
-Der letzte Schritt ist dann wieder unterschiedlich, beim Modelltraining wird die train-Stage aufgerufen, bei der Vorhersage die Rest-API welche das jeweils aktuelle Produktionsmodell bereit stellt. Anschließend wird das Ergebnis noch zu WhyLabs geloggt.
+Der prinzipielle Aufbau der Pipeline für das Modeltraining mit Echtdaten findet sich auch bei den anderen Pipelines wieder, es wird immer mit den Rohdaten gestartet, mit dem einzigen Unterschied bei den simulierten Daten, dass hier zunächst der Datengenerator ausgeführt wird. In der Folge werden die Daten mit Great Expectations gecheckt, danach wird ein Feature Engineering durchgeführt bei dem die beiden Rohdaten-Dateien in einer Datei zusammengeführt werden und anschließend wird ein erneuter Daten-Check mit den aufbereiteten Daten durchgeführt. 
+Der letzte Schritt ist dann wieder unterschiedlich, beim Modelltraining wird die train-Stage aufgerufen, bei der Vorhersage die Rest-API, welche das jeweils aktuelle Produktionsmodell bereit stellt. Anschließend wird das Ergebnis über whylogs auf die Plattform WhyLabs geloggt.
 
-Bei der Benennung der einzelnen Stages, der Zwischendateien und auch der Docker-Container wurde auf Einheitlichkeit geachtet, um immer nachvollziehen zu können, um welche Stage oder welche Datei es sich aktuell handelt. Die Feature Engineering Stage für das Training der Echtdaten heißt z.B. data_prep_real während die gleiche Stage für die Vorhersage der Echtdaten data_prep_test heißt. Generiert wird von der Train Stage dann eine Datei namens `02_dataprep_realdata.csv` während die Test Stage `02_dataprep_testdata.csv` erzeugt. Hier ist auch die `02` im Dateinamen sichtbar, welche deutlich macht dass wir uns aktuell in der 2. Phase der Pipeline befinden. 
+Bei der Benennung der einzelnen Stages, der Zwischendateien und auch der Docker-Container, wurde auf Einheitlichkeit geachtet, um immer nachvollziehen zu können, um welche Stage oder welche Datei es sich aktuell handelt. Die Feature Engineering Stage für das Training der Echtdaten heißt z.B. data_prep_real während die gleiche Stage für die Vorhersage der Echtdaten data_prep_test heißt. Generiert wird von der Train Stage dann eine Datei namens `02_dataprep_realdata.csv` während die Test Stage `02_dataprep_testdata.csv` erzeugt. Hier ist auch die `02` im Dateinamen sichtbar, welche deutlich macht, dass wir uns aktuell in der 2. Phase der Pipeline befinden. 
 
 Das gleiche Verfahren wurde auch für die Steuerung der Inputs und Outputs der Container verwendet. Diese sind mit Default-Werten vorbelegt, welche aber über Umgebungsvariablen überschrieben werden können. Der Container `dataprep_gx_single` kann z.B. von allen Pipelines verwendet werden, da hier in allen Fällen eine CSV-Datei als Input und ein Parquet-File als Output existiert. Für das Training mit den simulierten Daten erfolgt dann z.B. der Aufruf des Docker Containers auf diese Art: 
 
